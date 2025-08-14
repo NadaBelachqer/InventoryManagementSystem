@@ -1,0 +1,206 @@
+﻿@{
+    ViewBag.Title = "Tableau de bord";
+}
+
+<!-- Info boxes -->
+<div class="row">
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box">
+            <span class="info-box-icon bg-info elevation-1"><i class="fas fa-snowflake"></i></span>
+            <div class="info-box-content">
+                <span class="info-box-text">Chambres Froides</span>
+                <span class="info-box-number">8</span>
+                <a href="#" class="btn btn-sm btn-info">Voir plus <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box">
+            <span class="info-box-icon bg-cyan elevation-1"><i class="fas fa-box"></i></span>
+            <div class="info-box-content">
+                <span class="info-box-text">Produits Stockés</span>
+                <span class="info-box-number">320</span>
+                <a href="#" class="btn btn-sm btn-cyan">Voir plus <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box">
+            <span class="info-box-icon bg-warning elevation-1"><i class="fas fa-download"></i></span>
+            <div class="info-box-content">
+                <span class="info-box-text">Bons d'Entrée</span>
+                <span class="info-box-number">42</span>
+                <a href="#" class="btn btn-sm btn-warning">Voir plus <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box">
+            <span class="info-box-icon bg-danger elevation-1"><i class="fas fa-upload"></i></span>
+            <div class="info-box-content">
+                <span class="info-box-text">Bons de Sortie</span>
+                <span class="info-box-number">36</span>
+                <a href="#" class="btn btn-sm btn-danger">Voir plus <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box">
+            <span class="info-box-icon bg-secondary elevation-1"><i class="fas fa-file-alt"></i></span>
+            <div class="info-box-content">
+                <span class="info-box-text">Factures</span>
+                <span class="info-box-number">28</span>
+                <a href="#" class="btn btn-sm btn-secondary">Voir plus <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box">
+            <span class="info-box-icon bg-success elevation-1"><i class="fas fa-money-bill"></i></span>
+            <div class="info-box-content">
+                <span class="info-box-text">Paiements</span>
+                <span class="info-box-number">24</span>
+                <a href="#" class="btn btn-sm btn-success">Voir plus <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box">
+            <span class="info-box-icon bg-dark elevation-1"><i class="fas fa-exclamation-triangle"></i></span>
+            <div class="info-box-content">
+                <span class="info-box-text">Alertes Stock</span>
+                <span class="info-box-number">12</span>
+                <a href="#" class="btn btn-sm btn-dark">Voir plus <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 col-sm-6 col-md-3">
+        <div class="info-box">
+            <span class="info-box-icon bg-purple elevation-1"><i class="fas fa-percentage"></i></span>
+            <div class="info-box-content">
+                <span class="info-box-text">Taux de remplissage</span>
+                <span class="info-box-number">85%</span>
+                <a href="#" class="btn btn-sm btn-purple">Voir plus <i class="fas fa-arrow-circle-right"></i></a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <!-- Stock Movement Chart -->
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-chart-area mr-1"></i>
+                    Mouvements de Stock (7 derniers jours)
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="chart">
+                    <canvas id="stockMovementChart" style="min-height: 250px; height: 250px; max-height: 250px; max-width: 100%;"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Critical Stock Alerts -->
+    <div class="col-lg-6">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">
+                    <i class="fas fa-exclamation-triangle mr-1"></i>
+                    Alertes Stock Critique
+                </h3>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Chambre</th>
+                                <th>Stock</th>
+                                <th>Seuil</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Saumon fumé</td>
+                                <td>CF #3</td>
+                                <td><span class="badge badge-danger">2</span></td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td>Fromage Brie</td>
+                                <td>CF #2</td>
+                                <td><span class="badge badge-warning">5</span></td>
+                                <td>15</td>
+                            </tr>
+                            <tr>
+                                <td>Crème fraîche</td>
+                                <td>CF #1</td>
+                                <td><span class="badge badge-warning">8</span></td>
+                                <td>20</td>
+                            </tr>
+                            <tr>
+                                <td>Beurre doux</td>
+                                <td>CF #1</td>
+                                <td><span class="badge badge-warning">12</span></td>
+                                <td>25</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="mt-3">
+                    <button class="btn btn-warning btn-sm">
+                        <i class="fas fa-cog mr-1"></i>
+                        Gérer les alertes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        $(function () {
+            // Stock Movement Chart
+            var ctx = document.getElementById('stockMovementChart').getContext('2d');
+            var stockChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'],
+                    datasets: [{
+                        label: 'Entrées',
+                        data: [12, 19, 25, 18, 15, 10, 8],
+                        borderColor: 'rgb(75, 192, 192)',
+                        backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                        tension: 0.1
+                    }, {
+                        label: 'Sorties',
+                        data: [8, 12, 15, 22, 18, 12, 10],
+                        borderColor: 'rgb(255, 99, 132)',
+                        backgroundColor: 'rgba(255, 99, 132, 0.2)',
+                        tension: 0.1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 50
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+}
